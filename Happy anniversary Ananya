@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Little Universe ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #f7e8f0;
+      --bg-bottom: #fff7f4;
+      --card: rgba(255, 250, 252, 0.88);
+      --plum: #4d293d;
+      --rose: #9b6b84;
+      --ink: #3c3338;
+      --muted: #6f6269;
+      --pill-bg: #f9eef3;
+      --border: rgba(155, 107, 132, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-bottom);
+      background-image:
+        radial-gradient(#d8b8c9 1px, transparent 1px),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 45%, #fff9f7 100%);
+      background-size: 28px 28px, 100% 100%;
+      line-height: 1.65;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(252, 243, 248, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      text-align: center;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--plum);
+      margin-bottom: 4px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .nav a:hover {
+      color: var(--plum);
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 28px 18px 72px;
+    }
+
+    .hero {
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 8px;
+      position: relative;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    h1, h2, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--plum);
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 3.6rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .date-badge {
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      color: var(--plum);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-sub {
+      max-width: 400px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 260px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--plum);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--plum);
+      border: 1px solid var(--border);
+    }
+
+    section {
+      margin-top: 56px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: 2.1rem;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 12px 30px rgba(77, 41, 61, 0.05);
+      margin-bottom: 18px;
+    }
+
+    .letter-greeting {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.7rem;
+      color: var(--plum);
+      margin-bottom: 16px;
+    }
+
+    .letter-body p {
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .signoff {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--rose);
+      margin-top: 18px;
+    }
+
+    .moment-img {
+      width: 100%;
+      border-radius: 16px;
+      display: block;
+      margin-bottom: 14px;
+      object-fit: cover;
+    }
+
+    .moment-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--plum);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .moment-caption {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .placeholder-box {
+      border: 1.5px dashed rgba(155, 107, 132, 0.45);
+      border-radius: 18px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.65);
+      margin-bottom: 14px;
+    }
+
+    .placeholder-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--plum);
+      margin-bottom: 4px;
+    }
+
+    .timeline {
+      border-left: 2px solid rgba(155, 107, 132, 0.35);
+      margin-left: 10px;
+      padding-left: 22px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .timeline-item::before {
+      content: "♡";
+      position: absolute;
+      left: -33px;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--rose);
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timeline-item h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--plum);
+      margin-bottom: 4px;
+    }
+
+    .timeline-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .finale {
+      text-align: center;
+      padding: 34px 22px;
+    }
+
+    .finale h2 {
+      font-size: 2rem;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .finale h2 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .finale-sign {
+      margin-top: 18px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--plum);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">our little universe ♡</div>
+    <nav class="nav">
+      <a href="#letter">Letter</a>
+      <a href="#moments">Moments</a>
+      <a href="#day">Our day</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#finale">For you</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="eyebrow">A Little Place For Us, Wherever We Are</div>
+      <h1>Happy<br>Anniversary,<br>my sunshine ♡</h1>
+      <div class="date-badge">13.12.2025</div>
+      <p class="hero-sub">
+        Even with miles between us, this little corner of the world is just ours. Come sit with me for a moment, Ananya.
+      </p>
+      <div class="btn-group">
+        <a href="#timeline" class="btn btn-primary">Open our story ♡</a>
+        <a href="#letter" class="btn btn-secondary">Open a little note ✉</a>
+      </div>
+    </section>
+
+    <!-- Letter -->
+    <section id="letter">
+      <div class="section-head">
+        <div class="eyebrow">A Letter Across The Miles</div>
+        <h2>To my favourite person</h2>
+        <p>Some things deserve more than a quick message.</p>
+      </div>
+      <div class="card letter-body">
+        <div class="letter-greeting">Dear Ananya, ♡</div>
+        <p>Happy anniversary, my sunshine. I wish I could hand you this letter in person, but until then, let these words travel all the way to you. Distance can make the days feel long, but somehow you still make the little moments feel close.</p>
+        <p>Our calls, our chats, the random things that make us laugh — sab kuch feels a little more special because it's with you. Even when we're apart, I love that we keep finding our way back to each other, one message and one moment at a time.</p>
+        <p>I don't need every day to be perfect. I just want us to keep choosing each other through the busy days, the missing-you days, and the sweet, silly ones too. Thank you for being you, Ananya. Here's to us, and to all the little tomorrows we'll get to share. ♡</p>
+        <div class="signoff">With all my love,</div>
+      </div>
+    </section>
+
+    <!-- Moments -->
+    <section id="moments">
+      <div class="section-head">
+        <div class="eyebrow">Little Pieces Of Forever</div>
+        <h2>Our Favourite Moments</h2>
+        <p>One frame, one feeling, and a whole lot of us.</p>
+      </div>
+      <div class="card">
+        <!-- Replace src below with your photo file name (e.g., heart-pose.jpg) -->
+        <img class="moment-img" src="heart-pose.jpg" alt="Our little heart pose" />
+        <div class="moment-title">Our little heart pose ♡</div>
+        <p class="moment-caption">The way we made a heart together says it all. [add the memory behind this moment]</p>
+      </div>
+      <div class="placeholder-box">
+        <h3>The little things</h3>
+        <p class="moment-caption" style="text-align:left;">A place for an inside joke or a moment that always makes you smile. [add your favourite memory]</p>
+      </div>
+      <div class="placeholder-box">
+        <h3>One day, together</h3>
+        <p class="moment-caption" style="text-align:left;">A little keepsake for a future chapter. [add a place/date]</p>
+      </div>
+    </section>
+
+    <!-- A Day to Remember -->
+    <section id="day">
+      <div class="section-head">
+        <div class="eyebrow">Saved Close To My Heart</div>
+        <h2>A Day to Remember</h2>
+        <p>Some conversations feel like a hug, even through a screen.</p>
+      </div>
+      <div class="card">
+        <!-- Replace src below with your chat screenshot file name (e.g., chat-memory.jpg) -->
+        <img class="moment-img" src="chat-memory.jpg" alt="A conversation worth keeping" />
+        <div class="moment-title">A conversation worth keeping ♡</div>
+        <p class="moment-caption">A tiny piece of our story, exactly as it was. [add what this chat means to you]</p>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="timeline">
+      <div class="section-head">
+        <div class="eyebrow">Our Chapters</div>
+        <h2>A story still unfolding</h2>
+        <p>Not measured in miles, but in all the ways we keep showing up.</p>
+      </div>
+      <div class="card">
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>13.12.2025 — The day our story began</h3>
+            <p>The beginning of a chapter we get to keep writing together.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Little moments — calls, chats, and inside jokes</h3>
+            <p>All the ordinary little things that somehow become our favourite things.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Long-distance, same heart — still choosing each other</h3>
+            <p>Different places, but still on the same team. Always finding ways to feel close.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Next chapter — [add your next dream together]</h3>
+            <p>Editable placeholder: write the dream you're looking forward to sharing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Finale -->
+    <section id="finale">
+      <div class="card finale">
+        <div class="eyebrow">One Last Thing, Just
